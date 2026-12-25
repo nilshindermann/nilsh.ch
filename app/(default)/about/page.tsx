@@ -7,7 +7,7 @@ import SocialMediaLinks from '@/components/SocialMediaLinks';
 import { skillCategories } from '@/data/skills';
 
 export const metadata: Metadata = {
-    title: 'Über mich - Nils Hindermann',
+    title: 'Über mich',
     description:
         'Nils Hindermann ist ein Schweizer Softwareentwickler aus Zürich.',
 };
