@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# nilsh.ch
 
-## Getting Started
+Source code of [www.nilsh.ch](https://www.nilsh.ch), the personal website of Nils Hindermann.
 
-First, run the development server:
+Built with [Next.js](https://nextjs.org/) (App Router), [Tailwind CSS](https://tailwindcss.com/) and [daisyUI](https://daisyui.com/), and deployed to [Cloudflare Workers](https://workers.cloudflare.com/) via [OpenNext](https://opennext.js.org/cloudflare).
+
+## Getting started
+
+You need Node.js 26 (see `.node-version`) and [pnpm](https://pnpm.io/installation).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+| Command                  | Purpose                                        |
+|--------------------------|------------------------------------------------|
+| `pnpm dev`               | Start the development server                   |
+| `pnpm build`             | Build the Next.js app, including type checking |
+| `pnpm lint`              | Run ESLint with auto-fix                       |
+| `pnpm prettier-write`    | Format all files                               |
+| `pnpm cf-preview`        | Build and preview the Worker locally           |
+| `pnpm cf-deploy`         | Build and deploy to Cloudflare                 |
+| `pnpm cf-deploy-preview` | Upload the existing build as a preview version |
 
-## Learn More
+## Project structure
 
-To learn more about Next.js, take a look at the following resources:
+| Path          | Purpose                                 |
+|---------------|-----------------------------------------|
+| `app/`        | Pages, layouts, sitemap and robots.txt  |
+| `components/` | Shared UI components                    |
+| `data/`       | Static data for pages                   |
+| `lib/`        | Date and countdown helpers              |
+| `models/`     | TypeScript types                        |
+| `public/`     | Static files                            |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deployment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+Run `pnpm cf-deploy`. This requires access to the Cloudflare account; sign in with `pnpm exec wrangler login`. The Worker is configured in `wrangler.toml`.
 
-## Deploy on Vercel
+On Windows, the Cloudflare build needs permission to create symlinks. Turn on Developer Mode or use WSL.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Contributing
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Conventions for contributors and coding agents are in [AGENTS.md](AGENTS.md). To report a vulnerability, see [SECURITY.md](SECURITY.md).
