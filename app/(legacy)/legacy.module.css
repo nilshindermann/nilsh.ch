@@ -2,26 +2,26 @@
 @reference '../globals.css';
 
 @layer base {
-    .default {
+    .legacy {
         @apply mx-auto w-full grow p-8 pt-0 lg:container;
     }
 }
 
 @layer components {
     /* Link styles */
-    .default a:not(:global(.btn)):not(:global(.tab)) {
+    .legacy a:not(:global(.btn)):not(:global(.tab)) {
         @apply link-primary underline hover:no-underline;
     }
 
-    .default a:global(.tab) {
+    .legacy a:global(.tab) {
         @apply no-underline;
     }
 
-    .default h1 {
+    .legacy h1 {
         @apply text-primary my-5 text-2xl font-bold sm:text-3xl md:text-4xl;
     }
 
-    .default h2 {
+    .legacy h2 {
         @apply text-secondary my-5 text-xl font-bold sm:text-2xl;
     }
 }
