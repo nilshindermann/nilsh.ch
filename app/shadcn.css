@@ -78,3 +78,10 @@
         border-color: var(--border);
     }
 }
+
+/* Smooth scrolling to the sections of redesigned pages */
+@media (prefers-reduced-motion: no-preference) {
+    html:has([data-ui='shadcn']) {
+        scroll-behavior: smooth;
+    }
+}
