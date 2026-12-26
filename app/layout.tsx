@@ -21,7 +21,7 @@ export default function RootLayout({
     children: React.ReactNode;
 }): React.ReactNode {
     return (
-        <html lang="de-ch">
+        <html lang="de-ch" data-scroll-behavior="smooth">
             <body className={inter.className}>{children}</body>
         </html>
     );
