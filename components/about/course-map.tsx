@@ -39,8 +39,14 @@ const controls: Control[] = [
         label: 'Werdegang',
         labelSide: 'left',
     },
-    { x: 322, y: 100, href: '#projekte', label: 'Projekte', labelSide: 'top' },
-    { x: 562, y: 118, href: '#skills', label: 'Skills', labelSide: 'right' },
+    { x: 322, y: 100, href: '#skills', label: 'Skills', labelSide: 'top' },
+    {
+        x: 562,
+        y: 118,
+        href: '#projekte',
+        label: 'Projekte',
+        labelSide: 'right',
+    },
     {
         x: 686,
         y: 318,

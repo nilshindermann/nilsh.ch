@@ -101,7 +101,31 @@ export default function AboutPage(): ReactElement {
                 </ol>
             </CourseSection>
 
-            <CourseSection id="projekte" title="Projekte" control={3}>
+            <CourseSection id="skills" title="Skills" control={3}>
+                <dl className="divide-y">
+                    {skillCategories.map(({ category, skills }) => (
+                        <div
+                            key={category}
+                            className="grid gap-x-8 gap-y-3 py-6 first:pt-0 last:pb-0 sm:grid-cols-2"
+                        >
+                            <dt className="text-lg font-medium">{category}</dt>
+                            <dd className="flex flex-wrap gap-2">
+                                {skills.map((skill) => (
+                                    <Badge
+                                        key={skill}
+                                        variant="secondary"
+                                        className="h-8 px-3 text-sm"
+                                    >
+                                        {skill}
+                                    </Badge>
+                                ))}
+                            </dd>
+                        </div>
+                    ))}
+                </dl>
+            </CourseSection>
+
+            <CourseSection id="projekte" title="Projekte" control={4}>
                 <ul className="divide-y">
                     {activeProjects.map((project) => (
                         <li
@@ -132,30 +156,6 @@ export default function AboutPage(): ReactElement {
                     Alle Projekte
                     <ArrowRight aria-hidden />
                 </Link>
-            </CourseSection>
-
-            <CourseSection id="skills" title="Skills" control={4}>
-                <dl className="divide-y">
-                    {skillCategories.map(({ category, skills }) => (
-                        <div
-                            key={category}
-                            className="grid gap-x-8 gap-y-3 py-6 first:pt-0 last:pb-0 sm:grid-cols-2"
-                        >
-                            <dt className="text-lg font-medium">{category}</dt>
-                            <dd className="flex flex-wrap gap-2">
-                                {skills.map((skill) => (
-                                    <Badge
-                                        key={skill}
-                                        variant="secondary"
-                                        className="h-8 px-3 text-sm"
-                                    >
-                                        {skill}
-                                    </Badge>
-                                ))}
-                            </dd>
-                        </div>
-                    ))}
-                </dl>
             </CourseSection>
 
             <CourseSection id="geburtstag" title="Geburtstag" control={5}>
