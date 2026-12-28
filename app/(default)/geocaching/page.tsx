@@ -19,7 +19,7 @@ export default function GeocachingPage(): ReactElement {
     return (
         <>
             <header className="pt-10 pb-14 lg:pt-14 lg:pb-20">
-                <h1 className="text-[clamp(3.25rem,9vw,8.5rem)] leading-[0.92] font-bold tracking-tighter">
+                <h1 className="text-[clamp(min(13vw,3.25rem),9vw,8.5rem)] leading-[0.92] font-bold tracking-tighter">
                     Geocaching
                 </h1>
                 <div className="mt-8 grid items-start gap-8 lg:mt-12 lg:grid-cols-12">

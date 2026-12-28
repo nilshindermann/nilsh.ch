@@ -13,7 +13,7 @@ export default function HomePage(): ReactElement {
             <div className="mx-[calc(50%-50cqw)] border-b">
                 <HeadlampMap>
                     <div className="mx-auto flex min-h-[calc(88svh-4rem)] w-full flex-col justify-end px-6 pt-24 pb-14 lg:container lg:px-8 lg:pb-20">
-                        <h1 className="text-[clamp(3.25rem,9vw,8.5rem)] leading-[0.92] font-bold tracking-tighter">
+                        <h1 className="text-[clamp(min(13vw,3.25rem),9vw,8.5rem)] leading-[0.92] font-bold tracking-tighter">
                             Hi, ich bin
                             <br />
                             Nils Hindermann
