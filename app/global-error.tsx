@@ -7,6 +7,7 @@ import BrokenCompass from '@/components/error/broken-compass';
 import ErrorPage from '@/components/error/error-page';
 import HomeLink from '@/components/error/home-link';
 import { Button } from '@/components/ui/button';
+import { archivo } from '@/lib/fonts';
 
 interface Props {
     retry: () => void;
@@ -16,7 +17,7 @@ interface Props {
 export default function GlobalErrorPage({ retry }: Props): ReactElement {
     return (
         <html lang="de-ch">
-            <body>
+            <body className={archivo.className}>
                 <title>Serverfehler - Nils Hindermann</title>
                 <ErrorPage
                     code="500"

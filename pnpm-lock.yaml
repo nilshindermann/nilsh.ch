@@ -227,9 +227,6 @@ importers:
       autoprefixer:
         specifier: ^10
         version: 10.7.1(postcss@8.5.35)
-      daisyui:
-        specifier: ^5
-        version: 5.8.3
       esbuild:
         specifier: ^0.28
         version: 0.28.2
@@ -2214,9 +2211,6 @@ packages:
 
   csstype@3.2.3:
     resolution: {integrity: sha512-z1HGKcYy2xA8AGQfwrn0PAy+PB7X/GSj3UVJW9qKyn43xWa+gl5nXmU4qqLMRzWVLFC8KusUX8T/0kCiOYpAIQ==}
-
-  daisyui@5.8.3:
-    resolution: {integrity: sha512-BCMsfKOgxxYWt4tYezGkn9VR/4IUqtnPFRSBvBjavI3n8sfk2t0CE1oGk4yQJSsd5x6beT1oGZt/WUvVeEP40g==}
 
   damerau-levenshtein@1.0.8:
     resolution: {integrity: sha512-sdQSFB7+llfUcQHUQO3+B8ERRj0Oa4w9POWMI/puGtuf7gFywGmkaLCElnudfTiKZV+NvHqL0ifzdrI8Ro7ESA==}
@@ -5986,8 +5980,6 @@ snapshots:
       which: 2.0.2
 
   csstype@3.2.3: {}
-
-  daisyui@5.8.3: {}
 
   damerau-levenshtein@1.0.8: {}
 

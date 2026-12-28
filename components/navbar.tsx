@@ -1,6 +1,5 @@
 'use client';
 
-import { cn } from 'cn';
 import { MenuIcon } from 'lucide-react';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
@@ -15,7 +14,6 @@ import {
     SheetTitle,
     SheetTrigger,
 } from '@/components/ui/sheet';
-import { archivo } from '@/lib/fonts';
 
 interface NavLink {
     href: string;
@@ -49,13 +47,7 @@ export default function Navbar(): ReactElement {
     const pathname = usePathname();
 
     return (
-        <header
-            data-ui="shadcn"
-            className={cn(
-                archivo.className,
-                'bg-background text-foreground border-b',
-            )}
-        >
+        <header className="border-b">
             <div className="mx-auto flex h-16 w-full items-center justify-between gap-6 px-6 lg:container lg:px-8">
                 <Link
                     href="/"

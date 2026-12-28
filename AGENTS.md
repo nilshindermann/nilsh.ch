@@ -1,6 +1,6 @@
 # nilsh.ch
 
-Personal website of Nils Hindermann. Next.js App Router, Tailwind CSS v4, daisyUI and shadcn/ui, deployed to Cloudflare Workers via OpenNext.
+Personal website of Nils Hindermann. Next.js App Router, Tailwind CSS v4 and shadcn/ui, deployed to Cloudflare Workers via OpenNext.
 
 Prioritize readability over cleverness. Ask before making architectural changes.
 
@@ -25,23 +25,18 @@ pnpm cf-build                              # Cloudflare bundle
 - `package.json` declares major versions only (`^16`). Do not put minor or patch versions there.
 - Fix vulnerable transitive dependencies with `overrides` in `pnpm-workspace.yaml`, scoped to a major version (`"js-yaml@^4": "^4.3.2"`). Check with `pnpm audit`.
 
-## Redesign: daisyUI to shadcn/ui
+## Design
 
-Pages move one by one from daisyUI (`app/(legacy)`) to shadcn/ui (`app/(default)`).
-
-- Move a page's folder to `app/(default)` when redesigning it. Do not use daisyUI classes there.
-- Add components with `pnpm dlx shadcn@latest add <name>`, never `shadcn init`; it would overwrite the daisyUI colors.
-- The navbar and footer are already redesigned and shared by both route groups.
-- Design tokens are in `app/shadcn.css`, scoped to `data-ui="shadcn"`. The redesign is always dark.
-- `app/(legacy)/legacy.module.css` does not apply to redesigned pages.
+- The design is based on orienteering maps: contour lines, control circles and green on a dark background. The website is always dark.
+- Design tokens are in `app/globals.css`. Use them instead of fixed colors.
+- Add components with `pnpm dlx shadcn@latest add <name>`, never `shadcn init`; it would overwrite the design tokens. Do not overwrite existing components when asked.
+- Show times and remaining days only with `useNow` from `@/lib/use-now`, as most pages are prerendered.
 
 ## Conventions
 
 - All visible text and metadata is in German with Swiss spelling: `ss`, never `ß`. Code and comments are in English.
 - Use `@/components/link` for all links, not `next/link` or `<a>`. It opens external links in a new tab.
-- On pages in `app/(legacy)`, style with Tailwind and daisyUI classes. `forest` is the only daisyUI theme.
 - Do not add a theme switcher or your own `dark:` variants.
-- On pages in `app/(legacy)`, base styles for headings and links come from `app/(legacy)/legacy.module.css`. Do not restyle them per page.
 - Import date helpers from `@/lib/events`; it registers the dayjs plugins and the German locale.
 - Give functions explicit return types.
 

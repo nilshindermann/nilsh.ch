@@ -1,5 +1,4 @@
 import { ReactElement, ReactNode } from 'react';
-import { archivo } from '@/lib/fonts';
 
 export interface ErrorContentProps {
     /** Short code in large letters, each `0` or `O` becomes a control circle */
@@ -20,10 +19,7 @@ export default function ErrorContent({
     children,
 }: ErrorContentProps): ReactElement {
     return (
-        <div
-            data-ui="shadcn"
-            className={`${archivo.className} text-foreground grid w-full items-center gap-x-12 gap-y-10 lg:grid-cols-12`}
-        >
+        <div className="grid w-full items-center gap-x-12 gap-y-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
                 <p
                     aria-label={code}
@@ -41,7 +37,7 @@ export default function ErrorContent({
                         ),
                     )}
                 </p>
-                <h1 className="text-foreground mt-6 mb-0 text-3xl font-bold tracking-tight text-balance sm:text-4xl">
+                <h1 className="mt-6 text-3xl font-bold tracking-tight text-balance sm:text-4xl">
                     {title}
                 </h1>
                 <p className="text-muted-foreground mt-4 max-w-md text-lg text-pretty">

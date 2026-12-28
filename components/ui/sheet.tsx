@@ -6,7 +6,6 @@ import { cn } from 'cn';
 
 import { Button } from '@/components/ui/button';
 import { XIcon } from 'lucide-react';
-import { archivo } from '@/lib/fonts';
 
 function Sheet({ ...props }: SheetPrimitive.Root.Props): React.ReactElement {
     return <SheetPrimitive.Root data-slot="sheet" {...props} />;
@@ -27,15 +26,7 @@ function SheetClose({
 function SheetPortal({
     ...props
 }: SheetPrimitive.Portal.Props): React.ReactElement {
-    return (
-        // Rendered outside of the page, so it needs its own tokens and font
-        <SheetPrimitive.Portal
-            data-slot="sheet-portal"
-            data-ui="shadcn"
-            className={archivo.className}
-            {...props}
-        />
-    );
+    return <SheetPrimitive.Portal data-slot="sheet-portal" {...props} />;
 }
 
 function SheetOverlay({
