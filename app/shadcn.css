@@ -3,7 +3,8 @@
 
   daisyUI and shadcn/ui share token names such as `primary` and `--border`.
   To keep both working during the migration, all values are scoped to
-  `data-ui='shadcn'`, which `app/(default)/layout.tsx` sets.
+  `data-ui='shadcn'`, which `app/(default)/layout.tsx`, the navbar and the footer
+  set.
   Components that render into a portal (dialogs, menus) need the attribute too.
 
   When the last page is migrated: move the values to `:root` and remove daisyUI.
@@ -34,6 +35,7 @@
     --animate-wander: wander 24s linear infinite;
     --animate-tear: tear 0.9s cubic-bezier(0.3, 1.4, 0.5, 1) 0.4s both;
     --animate-compass: compass 9s ease-in-out infinite;
+    --animate-lamp: lamp 9s ease-in-out both;
 
     @keyframes draw {
         from {
@@ -55,6 +57,26 @@
     @keyframes tear {
         from {
             transform: none;
+        }
+    }
+
+    /* The headlamp runs along the course and stops at the finish */
+    @keyframes lamp {
+        from {
+            --lamp-x: 44%;
+            --lamp-y: 12%;
+        }
+        30% {
+            --lamp-x: 60%;
+            --lamp-y: 32%;
+        }
+        55% {
+            --lamp-x: 80%;
+            --lamp-y: 20%;
+        }
+        80% {
+            --lamp-x: 86%;
+            --lamp-y: 62%;
         }
     }
 
@@ -81,6 +103,19 @@
             transform: rotate(395deg);
         }
     }
+}
+
+/* Position of the headlamp on the landing page, registered to be animatable */
+@property --lamp-x {
+    syntax: '<percentage>';
+    inherits: true;
+    initial-value: 72%;
+}
+
+@property --lamp-y {
+    syntax: '<percentage>';
+    inherits: true;
+    initial-value: 40%;
 }
 
 [data-ui='shadcn'] {
@@ -115,6 +150,7 @@
 }
 
 @layer base {
+    [data-ui='shadcn'],
     [data-ui='shadcn'] * {
         border-color: var(--border);
     }

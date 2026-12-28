@@ -2,11 +2,7 @@ import Image from 'next/image';
 import { ReactElement } from 'react';
 import contours from '@/app/assets/contours.svg';
 import Link from '@/components/link';
-
-interface Point {
-    x: number;
-    y: number;
-}
+import { CONTROL_RADIUS, getAngle, getLeg, Point } from '@/lib/course';
 
 type LabelSide = 'left' | 'right' | 'top';
 
@@ -19,7 +15,6 @@ interface Control extends Point {
 // Same coordinate system as contours.svg
 const WIDTH = 800;
 const HEIGHT = 480;
-const CONTROL_RADIUS = 20;
 
 // The symbols shrink with the map, so labels move closer on small screens
 const labelPositions: Record<LabelSide, string> = {
@@ -58,19 +53,6 @@ const controls: Control[] = [
 ];
 
 const finish = controls[controls.length - 1];
-
-/** Line between two points that stops at the edge of both symbols */
-function getLeg(from: Point, to: Point): string {
-    const length = Math.hypot(to.x - from.x, to.y - from.y);
-    const offsetX = ((to.x - from.x) / length) * (CONTROL_RADIUS + 4);
-    const offsetY = ((to.y - from.y) / length) * (CONTROL_RADIUS + 4);
-
-    return `M${from.x + offsetX} ${from.y + offsetY}L${to.x - offsetX} ${to.y - offsetY}`;
-}
-
-function getAngle(from: Point, to: Point): number {
-    return (Math.atan2(to.y - from.y, to.x - from.x) * 180) / Math.PI;
-}
 
 /** Orienteering map whose controls link to the sections of the page */
 export default function CourseMap(): ReactElement {

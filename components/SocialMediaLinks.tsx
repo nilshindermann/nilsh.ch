@@ -1,4 +1,7 @@
+import { cn } from 'cn';
 import { ReactElement } from 'react';
+import Link from '@/components/link';
+import { buttonVariants } from '@/components/ui/button';
 
 interface SvgElement {
     viewBox: string;
@@ -40,28 +43,30 @@ export const socialMediaLinks: SocialMediaLink[] = [
 
 export default function SocialMediaLinks(): ReactElement {
     return (
-        <nav>
-            <div className="grid grid-flow-col gap-4">
-                {socialMediaLinks.map((link) => (
-                    <a
-                        key={link.href}
-                        href={link.href}
-                        target="_blank"
-                        title={link.title}
-                        className="text-inherit"
-                    >
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="24"
-                            height="24"
-                            viewBox={link.svg.viewBox}
-                            className="fill-current"
+        <nav aria-label="Social Media">
+            <ul className="-mx-2.5 flex">
+                {socialMediaLinks.map(({ href, title, svg }) => (
+                    <li key={href}>
+                        <Link
+                            href={href}
+                            title={title}
+                            aria-label={title}
+                            className={cn(
+                                buttonVariants({ variant: 'ghost' }),
+                                'size-11',
+                            )}
                         >
-                            <path d={link.svg.path}></path>
-                        </svg>
-                    </a>
+                            <svg
+                                viewBox={svg.viewBox}
+                                className="size-6 fill-current"
+                                aria-hidden
+                            >
+                                <path d={svg.path} />
+                            </svg>
+                        </Link>
+                    </li>
                 ))}
-            </div>
+            </ul>
         </nav>
     );
 }

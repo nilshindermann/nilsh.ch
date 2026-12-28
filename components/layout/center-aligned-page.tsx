@@ -6,7 +6,7 @@ interface Props {
 
 export default function CenterAlignedPage(props: Props): React.ReactElement {
     return (
-        <div className="flex h-full flex-col items-center justify-center text-center">
+        <div className="flex min-h-[70dvh] flex-col items-center justify-center text-center">
             {props.children}
         </div>
     );

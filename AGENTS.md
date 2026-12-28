@@ -31,6 +31,7 @@ Pages move one by one from daisyUI (`app/(legacy)`) to shadcn/ui (`app/(default)
 
 - Move a page's folder to `app/(default)` when redesigning it. Do not use daisyUI classes there.
 - Add components with `pnpm dlx shadcn@latest add <name>`, never `shadcn init`; it would overwrite the daisyUI colors.
+- The navbar and footer are already redesigned and shared by both route groups.
 - Design tokens are in `app/shadcn.css`, scoped to `data-ui="shadcn"`. The redesign is always dark.
 - `app/(legacy)/legacy.module.css` does not apply to redesigned pages.
 
@@ -46,6 +47,7 @@ Pages move one by one from daisyUI (`app/(legacy)`) to shadcn/ui (`app/(default)
 
 ## Adding content
 
+- **Link on the landing page:** add it to `data/destinations.ts`.
 - **Page:** goes in `app/(default)`. Add its route to `staticRoutes` in `app/sitemap.ts`, and to `components/navbar.tsx` if it belongs in the navigation.
 - **Page hidden from search engines:** goes in `app/(special)`, which sets `noindex`. Leave it out of the sitemap.
 - **Game:** also add it to `app/(legacy)/games/page.tsx` and its slug to `data/breadcrumb_slugs.ts`. Use `GameTabs` in its `layout.tsx`.

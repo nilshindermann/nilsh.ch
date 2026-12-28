@@ -11,9 +11,10 @@ export default function LegacyLayout({
     children: React.ReactNode;
 }): React.ReactNode {
     return (
-        <Navbar>
+        <div className="flex min-h-dvh flex-col">
+            <Navbar />
             <main className={s.legacy}>{children}</main>
             <Footer />
-        </Navbar>
+        </div>
     );
 }

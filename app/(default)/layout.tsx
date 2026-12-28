@@ -10,16 +10,17 @@ export default function DefaultLayout({
     children: React.ReactNode;
 }): React.ReactNode {
     return (
-        <Navbar>
+        <div className="flex min-h-dvh flex-col">
+            <Navbar />
             <main
                 data-ui="shadcn"
-                className={`${archivo.className} bg-background text-foreground w-full grow`}
+                className={`${archivo.className} bg-background text-foreground @container w-full grow`}
             >
                 <div className="mx-auto w-full px-6 lg:container lg:px-8">
                     {children}
                 </div>
             </main>
             <Footer />
-        </Navbar>
+        </div>
     );
 }
