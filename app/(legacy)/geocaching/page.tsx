@@ -2,11 +2,11 @@ import { Metadata } from 'next';
 import Image from 'next/image';
 import React, { ReactElement } from 'react';
 import Link from '@/components/link';
+import { geocacheFinds } from '@/data/geocaching';
 
 export const metadata: Metadata = {
     title: 'Geocaching',
-    description:
-        'Geocaching ist eines meiner Hobbys. Seit 2018 habe ich einen eigenen Account und habe über 7000 Funde.',
+    description: `Geocaching ist eines meiner Hobbys. Seit 2018 habe ich einen eigenen Account und habe über ${geocacheFinds} Funde.`,
 };
 
 export default function OrienteeringPage(): ReactElement {
@@ -16,7 +16,7 @@ export default function OrienteeringPage(): ReactElement {
             <p>
                 Seit Mai 2018 bin ich begeisterter Geocacher. Ich bin
                 hauptsächlich in der Schweiz unterwegs und habe bereits über
-                9000 Funde.
+                {geocacheFinds} Funde.
                 <br />
                 Mein Nickname ist <b>froggy1407</b>.
             </p>

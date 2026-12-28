@@ -8,6 +8,7 @@ import {
     Timer,
     User,
 } from 'lucide-react';
+import { geocacheFinds } from '@/data/geocaching';
 
 export interface Destination {
     href: string;
@@ -33,7 +34,7 @@ export const destinations: Array<Destination> = [
     {
         href: '/geocaching',
         name: 'Geocaching',
-        description: 'Über 9000 gefundene Caches',
+        description: `Über ${geocacheFinds} gefundene Caches`,
         icon: MapPin,
     },
     {
