@@ -59,7 +59,7 @@ export default function AboutPage(): ReactElement {
                             key={hobby.name}
                             className="grid gap-x-8 gap-y-3 py-8 first:pt-0 last:pb-0 sm:grid-cols-2"
                         >
-                            <h3 className="text-2xl font-semibold tracking-tight">
+                            <h3 className="min-w-0 text-2xl font-semibold tracking-tight hyphens-auto">
                                 {hobby.name}
                             </h3>
                             <div>
@@ -108,7 +108,9 @@ export default function AboutPage(): ReactElement {
                             key={category}
                             className="grid gap-x-8 gap-y-3 py-6 first:pt-0 last:pb-0 sm:grid-cols-2"
                         >
-                            <dt className="text-lg font-medium">{category}</dt>
+                            <dt className="min-w-0 text-lg font-medium hyphens-auto">
+                                {category}
+                            </dt>
                             <dd className="flex flex-wrap gap-2">
                                 {skills.map((skill) => (
                                     <Badge
@@ -132,10 +134,10 @@ export default function AboutPage(): ReactElement {
                             key={project.name}
                             className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 py-5 first:pt-0"
                         >
-                            <h3 className="text-2xl font-semibold tracking-tight">
+                            <h3 className="min-w-0 text-2xl font-semibold tracking-tight hyphens-auto">
                                 {project.name}
                             </h3>
-                            <div className="flex gap-4">
+                            <div className="flex flex-wrap gap-x-4">
                                 {project.links?.map((link) => (
                                     <Link
                                         key={link.href}

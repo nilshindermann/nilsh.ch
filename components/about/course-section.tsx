@@ -19,7 +19,7 @@ export default function CourseSection({
             id={id}
             className="grid scroll-mt-4 gap-x-8 gap-y-8 border-t py-14 lg:grid-cols-12 lg:py-20"
         >
-            <div className="flex items-center gap-4 self-start lg:sticky lg:top-8 lg:col-span-4">
+            <div className="flex min-w-0 items-center gap-4 self-start lg:sticky lg:top-8 lg:col-span-4">
                 <span
                     aria-hidden
                     className="border-primary text-primary flex size-11 shrink-0 items-center justify-center rounded-full border-2 font-semibold"
@@ -28,11 +28,11 @@ export default function CourseSection({
                         <span className="border-primary size-7 rounded-full border-2" />
                     )}
                 </span>
-                <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+                <h2 className="min-w-0 text-3xl font-bold tracking-tight hyphens-auto sm:text-4xl">
                     {title}
                 </h2>
             </div>
-            <div className="lg:col-span-8">{children}</div>
+            <div className="min-w-0 lg:col-span-8">{children}</div>
         </section>
     );
 }

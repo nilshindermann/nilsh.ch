@@ -1,4 +1,5 @@
 import React from 'react';
+import BackToTop from '@/components/back-to-top';
 import Footer from '@/components/footer';
 import Navbar from '@/components/navbar';
 
@@ -14,6 +15,7 @@ export default function DefaultLayout({
                 <div className="mx-auto w-full px-6 lg:container lg:px-8">
                     {children}
                 </div>
+                <BackToTop />
             </main>
             <Footer />
         </div>
