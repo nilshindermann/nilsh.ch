@@ -1,9 +1,7 @@
-import { Archivo } from 'next/font/google';
 import React from 'react';
 import Footer from '@/components/footer';
 import Navbar from '@/components/navbar';
-
-const archivo = Archivo({ subsets: ['latin'] });
+import { archivo } from '@/lib/fonts';
 
 // Layout for redesigned pages, which use shadcn/ui
 export default function DefaultLayout({
