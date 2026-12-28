@@ -6,6 +6,7 @@ export interface LinkListItem {
     href: string;
     name: string;
     description: string;
+    rel?: string;
     /** Icon or short text in the first column */
     marker: ReactNode;
 }
@@ -18,13 +19,14 @@ export default function LinkList({
 }): ReactElement {
     return (
         <ul className="divide-y border">
-            {items.map(({ href, name, description, marker }) => {
+            {items.map(({ href, name, description, rel, marker }) => {
                 const Arrow = href.startsWith('/') ? ArrowRight : ArrowUpRight;
 
                 return (
                     <li key={href}>
                         <Link
                             href={href}
+                            rel={rel}
                             className="group hover:bg-primary hover:text-primary-foreground focus-visible:bg-primary focus-visible:text-primary-foreground grid grid-cols-[3rem_minmax(0,1fr)_auto] items-stretch transition-colors outline-none sm:grid-cols-[5.5rem_minmax(0,1fr)_auto]"
                         >
                             <span className="text-primary group-hover:text-primary-foreground group-focus-visible:text-primary-foreground flex items-center justify-center border-r transition-colors">

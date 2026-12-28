@@ -24,7 +24,8 @@ export default function Breadcrumbs(): ReactElement {
     const segments = usePathname().split('/').filter(Boolean);
 
     return (
-        <Breadcrumb>
+        // As high as the space above the title on other pages
+        <Breadcrumb className="flex items-center py-3 lg:min-h-14">
             <BreadcrumbList>
                 <BreadcrumbItem>
                     <BreadcrumbLink

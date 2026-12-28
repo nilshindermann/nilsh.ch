@@ -36,5 +36,6 @@ export const events: Array<CountdownEvent> = [
         name: 'Jahr-2038-Problem',
         date: '2038-01-19T03:14:08Z',
         duration: 'P1H',
+        start: '1970-01-01T00:00:00Z',
     },
 ];

@@ -1,102 +1,94 @@
 'use client';
 
 import dayjs, { Dayjs } from 'dayjs';
-import { Duration } from 'dayjs/plugin/duration';
-import { ReactElement, useCallback, useEffect, useState } from 'react';
-import { formatDate, getDayJsFromEvent } from '@/lib/events';
+import { ReactElement } from 'react';
+import { getCountdown } from '@/lib/events';
+import { useNow } from '@/lib/use-now';
 import { CountdownEvent } from '@/models/events';
-import Counter from '@/components/countdown/counter';
 
-interface DisplayTime {
-    years: number;
-    months: number;
-    days: number;
-    hours: number;
-    minutes: number;
-    seconds: number;
-    formattedDate: string;
+interface Unit {
+    value: number;
+    singular: string;
+    plural: string;
 }
 
-interface CountdownProps {
-    event: CountdownEvent;
-    showDate?: boolean;
+const pad = (value: number): string => value.toString().padStart(2, '0');
+
+/** Splits the time between two dates into calendar units and seconds */
+function getRemaining(
+    now: Dayjs,
+    target: Dayjs,
+): { units: Unit[]; seconds: number } {
+    const years = target.diff(now, 'year');
+    const afterYears = now.add(years, 'year');
+    const months = target.diff(afterYears, 'month');
+    const afterMonths = afterYears.add(months, 'month');
+    const days = target.diff(afterMonths, 'day');
+
+    return {
+        units: [
+            { value: years, singular: 'Jahr', plural: 'Jahre' },
+            { value: months, singular: 'Monat', plural: 'Monate' },
+            { value: days, singular: 'Tag', plural: 'Tage' },
+        ],
+        seconds: target.diff(afterMonths.add(days, 'day'), 'second'),
+    };
 }
 
 export default function Countdown({
     event,
-    showDate = false,
-}: CountdownProps): ReactElement {
-    const calcTime = useCallback((): DisplayTime => {
-        const then: Dayjs = getDayJsFromEvent(event);
-        const now: Dayjs = dayjs();
-        const diff: Duration = dayjs.duration(then.diff(now));
+}: {
+    event: CountdownEvent;
+}): ReactElement {
+    const timestamp = useNow();
+    const now = dayjs(timestamp ?? 0);
+    const { target, isActive } = getCountdown(event, +now);
 
-        const years = diff.years();
-        const months = diff.months();
-        const days = diff.days();
-        const hours = diff.hours();
-        const minutes = diff.minutes();
-        const seconds = diff.seconds();
-        const formattedDate = formatDate(then);
+    if (timestamp !== null && isActive) {
+        return (
+            <p className="text-primary text-6xl leading-none font-bold tracking-tighter sm:text-9xl">
+                Jetzt!
+            </p>
+        );
+    }
 
-        return {
-            years: Math.abs(years),
-            months: Math.abs(months),
-            days: Math.abs(days),
-            hours: Math.abs(hours),
-            minutes: Math.abs(minutes),
-            seconds: Math.abs(seconds),
-            formattedDate: formattedDate,
-        };
-    }, [event]);
-
-    const [time, setTime] = useState<DisplayTime>(calcTime);
-
-    useEffect(() => {
-        const interval = setInterval(() => setTime(calcTime), 1000);
-        return (): void => clearInterval(interval);
-    }, [calcTime]);
+    const { units, seconds } = getRemaining(now, target);
+    const time = [
+        { label: 'Std', value: Math.floor(seconds / 3600) },
+        { label: 'Min', value: Math.floor(seconds / 60) % 60 },
+        { label: 'Sek', value: seconds % 60 },
+    ];
+    // The current time is not known until the page is hydrated
+    const visibleUnits =
+        timestamp === null
+            ? units.slice(-1)
+            : units.filter(({ value }) => value > 0);
 
     return (
-        <>
-            <div className="max-w-full overflow-x-auto">
-                <div className="grid auto-cols-max grid-flow-col gap-2 text-center">
-                    <Counter
-                        count={time.years}
-                        textSingular="Jahr"
-                        textPlural="Jahre"
-                    />
-                    <Counter
-                        count={time.months}
-                        textSingular="Monat"
-                        textPlural="Monate"
-                    />
-                    <Counter
-                        count={time.days}
-                        textSingular="Tag"
-                        textPlural="Tage"
-                    />
-                    <Counter
-                        count={time.hours}
-                        textSingular="Std"
-                        digits={2}
-                        alwaysVisible={true}
-                    />
-                    <Counter
-                        count={time.minutes}
-                        textSingular="Min"
-                        digits={2}
-                        alwaysVisible={true}
-                    />
-                    <Counter
-                        count={time.seconds}
-                        textSingular="Sek"
-                        digits={2}
-                        alwaysVisible={true}
-                    />
-                </div>
+        <div
+            role="timer"
+            className="flex flex-wrap items-baseline gap-x-10 gap-y-6 tabular-nums"
+        >
+            {visibleUnits.map(({ value, singular, plural }) => (
+                <p key={plural} className="flex items-baseline gap-3">
+                    <span className="text-primary text-7xl leading-none font-bold tracking-tighter sm:text-9xl">
+                        {timestamp === null ? '–' : value}
+                    </span>
+                    <span className="text-2xl font-medium">
+                        {value === 1 ? singular : plural}
+                    </span>
+                </p>
+            ))}
+            <div className="flex flex-wrap gap-x-6 gap-y-2">
+                {time.map(({ label, value }) => (
+                    <p key={label} className="flex items-baseline gap-1.5">
+                        <span className="text-4xl font-medium tracking-tight sm:text-5xl">
+                            {timestamp === null ? '––' : pad(value)}
+                        </span>
+                        <span className="text-muted-foreground">{label}</span>
+                    </p>
+                ))}
             </div>
-            {showDate && <p className="my-2">{time.formattedDate}</p>}
-        </>
+        </div>
     );
 }
