@@ -1,5 +1,6 @@
 import Countdown from '@/components/countdown/countdown';
 import EventDate from '@/components/countdown/event-date';
+import FullscreenCountdown from '@/components/countdown/fullscreen-countdown';
 import EventList from '@/components/countdown/event-list';
 import ProgressMap from '@/components/countdown/progress-map';
 import { Metadata } from 'next';
@@ -55,9 +56,14 @@ export default async function CountdownPage(
                     <Countdown event={event} />
                 </div>
                 <div className="mt-8 grid items-start gap-8 lg:mt-12 lg:grid-cols-12">
-                    <p className="max-w-md text-xl leading-snug text-pretty sm:text-2xl lg:col-span-4">
-                        <EventDate event={event} />
-                    </p>
+                    <div className="max-w-md lg:col-span-4">
+                        <p className="text-xl leading-snug text-pretty sm:text-2xl">
+                            <EventDate event={event} />
+                        </p>
+                        <div className="mt-6">
+                            <FullscreenCountdown event={event} />
+                        </div>
+                    </div>
                     <div className="lg:col-span-8">
                         <ProgressMap event={event} />
                     </div>

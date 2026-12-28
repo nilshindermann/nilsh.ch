@@ -1,5 +1,6 @@
 'use client';
 
+import { cn } from 'cn';
 import dayjs, { Dayjs } from 'dayjs';
 import { ReactElement } from 'react';
 import { getCountdown } from '@/lib/events';
@@ -35,18 +36,29 @@ function getRemaining(
     };
 }
 
+interface Props {
+    event: CountdownEvent;
+    /** Centered and as large as the window allows */
+    isFullscreen?: boolean;
+}
+
 export default function Countdown({
     event,
-}: {
-    event: CountdownEvent;
-}): ReactElement {
+    isFullscreen = false,
+}: Props): ReactElement {
     const timestamp = useNow();
     const now = dayjs(timestamp ?? 0);
     const { target, isActive } = getCountdown(event, +now);
 
     if (timestamp !== null && isActive) {
         return (
-            <p className="text-primary text-6xl leading-none font-bold tracking-tighter sm:text-9xl">
+            <p
+                className={cn(
+                    'text-primary text-6xl leading-none font-bold tracking-tighter sm:text-9xl',
+                    isFullscreen &&
+                        'text-[min(24vw,40vh)] leading-none sm:text-[min(24vw,40vh)] sm:leading-none',
+                )}
+            >
                 Jetzt!
             </p>
         );
@@ -67,22 +79,53 @@ export default function Countdown({
     return (
         <div
             role="timer"
-            className="flex flex-wrap items-baseline gap-x-10 gap-y-6 tabular-nums"
+            className={cn(
+                'flex flex-wrap items-baseline gap-x-10 gap-y-6 tabular-nums',
+                isFullscreen && 'justify-center gap-x-[9vw] gap-y-[5vh]',
+            )}
         >
             {visibleUnits.map(({ value, singular, plural }) => (
-                <p key={plural} className="flex items-baseline gap-3">
-                    <span className="text-primary text-7xl leading-none font-bold tracking-tighter sm:text-9xl">
+                <p
+                    key={plural}
+                    className={cn(
+                        'flex items-baseline gap-3',
+                        isFullscreen && 'flex-col items-center gap-[1vh]',
+                    )}
+                >
+                    <span
+                        className={cn(
+                            'text-primary text-7xl leading-none font-bold tracking-tighter sm:text-9xl',
+                            isFullscreen &&
+                                'text-[min(18vw,26vh)] leading-none sm:text-[min(18vw,26vh)] sm:leading-none',
+                        )}
+                    >
                         {timestamp === null ? '–' : value}
                     </span>
-                    <span className="text-2xl font-medium">
+                    <span
+                        className={cn(
+                            'text-2xl font-medium',
+                            isFullscreen && 'text-[max(1rem,min(3vw,4vh))]',
+                        )}
+                    >
                         {value === 1 ? singular : plural}
                     </span>
                 </p>
             ))}
-            <div className="flex flex-wrap gap-x-6 gap-y-2">
+            <div
+                className={cn(
+                    'flex flex-wrap gap-x-6 gap-y-2',
+                    isFullscreen && 'w-full justify-center gap-x-[4vw]',
+                )}
+            >
                 {time.map(({ label, value }) => (
                     <p key={label} className="flex items-baseline gap-1.5">
-                        <span className="text-4xl font-medium tracking-tight sm:text-5xl">
+                        <span
+                            className={cn(
+                                'text-4xl font-medium tracking-tight sm:text-5xl',
+                                isFullscreen &&
+                                    'text-[min(10vw,12vh)] leading-none sm:text-[min(10vw,12vh)] sm:leading-none',
+                            )}
+                        >
                             {timestamp === null ? '––' : pad(value)}
                         </span>
                         <span className="text-muted-foreground">{label}</span>
