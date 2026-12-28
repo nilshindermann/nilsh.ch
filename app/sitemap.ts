@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next';
 
-import { events } from '@/app/(default)/countdown/events';
+import { events } from '@/app/(legacy)/countdown/events';
 
 export const dynamic = 'force-static';
 

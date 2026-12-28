@@ -1,0 +1,87 @@
+/*
+  Design tokens of the redesign (shadcn/ui).
+
+  daisyUI and shadcn/ui share token names such as `primary` and `--border`.
+  To keep both working during the migration, all values are scoped to
+  `data-ui='shadcn'`, which `app/(default)/layout.tsx` sets.
+  Components that render into a portal (dialogs, menus) need the attribute too.
+
+  When the last page is migrated: move the values to `:root` and remove daisyUI.
+*/
+
+/* The redesign is always dark, so the `dark:` styles of shadcn/ui always apply. */
+@custom-variant dark (&:is([data-ui='shadcn'] *));
+
+/* Only names that daisyUI does not define. */
+@theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --animate-draw: draw 2.4s ease-in-out both;
+
+    @keyframes draw {
+        from {
+            stroke-dashoffset: 1;
+        }
+        to {
+            stroke-dashoffset: 0;
+        }
+    }
+}
+
+[data-ui='shadcn'] {
+    --background: oklch(0.19 0.014 160);
+    --foreground: oklch(0.95 0.012 150);
+    --card: oklch(0.215 0.018 160);
+    --card-foreground: var(--foreground);
+    --popover: var(--card);
+    --popover-foreground: var(--foreground);
+    --primary: oklch(0.76 0.19 149);
+    --primary-foreground: oklch(0.19 0.03 155);
+    --secondary: oklch(0.28 0.025 160);
+    --secondary-foreground: var(--foreground);
+    --muted: oklch(0.25 0.02 160);
+    --muted-foreground: oklch(0.74 0.025 155);
+    --accent: var(--muted);
+    --accent-foreground: var(--foreground);
+    --destructive: oklch(0.7 0.19 22);
+    --border: oklch(0.36 0.028 160);
+    --input: oklch(0.42 0.03 160);
+    --ring: var(--primary);
+
+    /* Names that daisyUI also defines */
+    --color-primary: var(--primary);
+    --color-secondary: var(--secondary);
+    --color-accent: var(--accent);
+
+    /* Nearly square corners */
+    --radius-md: 2px;
+    --radius-lg: 2px;
+    --radius-4xl: 2px;
+}
+
+@layer base {
+    [data-ui='shadcn'] * {
+        border-color: var(--border);
+    }
+}
+
+/* Smooth scrolling to the sections of redesigned pages */
+@media (prefers-reduced-motion: no-preference) {
+    html:has([data-ui='shadcn']) {
+        scroll-behavior: smooth;
+    }
+}

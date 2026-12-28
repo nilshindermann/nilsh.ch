@@ -1,6 +1,6 @@
 # nilsh.ch
 
-Personal website of Nils Hindermann. Next.js App Router, Tailwind CSS v4 and daisyUI, deployed to Cloudflare Workers via OpenNext.
+Personal website of Nils Hindermann. Next.js App Router, Tailwind CSS v4, daisyUI and shadcn/ui, deployed to Cloudflare Workers via OpenNext.
 
 Prioritize readability over cleverness. Ask before making architectural changes.
 
@@ -25,12 +25,22 @@ pnpm cf-build                              # Cloudflare bundle
 - `package.json` declares major versions only (`^16`). Do not put minor or patch versions there.
 - Fix vulnerable transitive dependencies with `overrides` in `pnpm-workspace.yaml`, scoped to a major version (`"js-yaml@^4": "^4.3.2"`). Check with `pnpm audit`.
 
+## Redesign: daisyUI to shadcn/ui
+
+Pages move one by one from daisyUI (`app/(legacy)`) to shadcn/ui (`app/(default)`).
+
+- Move a page's folder to `app/(default)` when redesigning it. Do not use daisyUI classes there.
+- Add components with `pnpm dlx shadcn@latest add <name>`, never `shadcn init`; it would overwrite the daisyUI colors.
+- Design tokens are in `app/shadcn.css`, scoped to `data-ui="shadcn"`. The redesign is always dark.
+- `app/(legacy)/legacy.module.css` does not apply to redesigned pages.
+
 ## Conventions
 
 - All visible text and metadata is in German with Swiss spelling: `ss`, never `ß`. Code and comments are in English.
 - Use `@/components/link` for all links, not `next/link` or `<a>`. It opens external links in a new tab.
-- Style with Tailwind and daisyUI classes. `forest` is the only theme, so do not add `dark:` variants or a theme switcher.
-- Base styles for headings and links come from `app/(default)/default.module.css`. Do not restyle them per page.
+- On pages in `app/(legacy)`, style with Tailwind and daisyUI classes. `forest` is the only daisyUI theme.
+- Do not add a theme switcher or your own `dark:` variants.
+- On pages in `app/(legacy)`, base styles for headings and links come from `app/(legacy)/legacy.module.css`. Do not restyle them per page.
 - Import date helpers from `@/lib/events`; it registers the dayjs plugins and the German locale.
 - Give functions explicit return types.
 
@@ -38,8 +48,8 @@ pnpm cf-build                              # Cloudflare bundle
 
 - **Page:** goes in `app/(default)`. Add its route to `staticRoutes` in `app/sitemap.ts`, and to `components/navbar.tsx` if it belongs in the navigation.
 - **Page hidden from search engines:** goes in `app/(special)`, which sets `noindex`. Leave it out of the sitemap.
-- **Game:** also add it to `app/(default)/games/page.tsx` and its slug to `data/breadcrumb_slugs.ts`. Use `GameTabs` in its `layout.tsx`.
-- **Countdown event:** add it to `app/(default)/countdown/events.ts`; the sitemap picks it up. Year `0000` means it repeats every year.
+- **Game:** also add it to `app/(legacy)/games/page.tsx` and its slug to `data/breadcrumb_slugs.ts`. Use `GameTabs` in its `layout.tsx`.
+- **Countdown event:** add it to `app/(legacy)/countdown/events.ts`; the sitemap picks it up. Year `0000` means it repeats every year.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

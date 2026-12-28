@@ -11,7 +11,7 @@ interface SocialMediaLink {
     svg: SvgElement;
 }
 
-const socialMediaLinks: SocialMediaLink[] = [
+export const socialMediaLinks: SocialMediaLink[] = [
     {
         href: 'https://www.youtube.com/@nilshindermann',
         title: 'YouTube',
