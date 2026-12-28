@@ -5,6 +5,7 @@ import { MaximizeIcon, MinimizeIcon } from 'lucide-react';
 import { ReactElement, useEffect, useState } from 'react';
 import Countdown from '@/components/countdown/countdown';
 import { Button } from '@/components/ui/button';
+import { keepScreenAwake } from '@/lib/wake-lock';
 import { CountdownEvent } from '@/models/events';
 
 async function enterFullscreen(): Promise<void> {
@@ -56,6 +57,8 @@ export default function FullscreenCountdown({
             exitFullscreen();
         };
     }, []);
+
+    useEffect(() => (open ? keepScreenAwake() : undefined), [open]);
 
     return (
         <Dialog.Root open={open} onOpenChange={onOpenChange}>
