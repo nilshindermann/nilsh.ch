@@ -13,6 +13,10 @@
 /* The redesign is always dark, so the `dark:` styles of shadcn/ui always apply. */
 @custom-variant dark (&:is([data-ui='shadcn'] *));
 
+/* Used by the tabs of shadcn/ui */
+@custom-variant data-horizontal (&[data-orientation='horizontal']);
+@custom-variant data-vertical (&[data-orientation='vertical']);
+
 /* Only names that daisyUI does not define. */
 @theme inline {
     --color-background: var(--background);

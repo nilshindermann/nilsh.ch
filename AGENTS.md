@@ -50,7 +50,7 @@ Pages move one by one from daisyUI (`app/(legacy)`) to shadcn/ui (`app/(default)
 - **Link on the landing page:** add it to `data/destinations.ts`.
 - **Page:** goes in `app/(default)`. Add its route to `staticRoutes` in `app/sitemap.ts`, and to `components/navbar.tsx` if it belongs in the navigation.
 - **Page hidden from search engines:** goes in `app/(special)`, which sets `noindex`. Leave it out of the sitemap.
-- **Game:** also add it to `app/(legacy)/games/page.tsx` and its slug to `data/breadcrumb_slugs.ts`. Use `GameTabs` in its `layout.tsx`.
+- **Game:** also add it to `data/games.ts` and its slug to `data/breadcrumb_slugs.ts`. Use `GameTabs` in its `layout.tsx`.
 - **Countdown event:** add it to `app/(legacy)/countdown/events.ts`; the sitemap picks it up. Year `0000` means it repeats every year.
 
 <!-- BEGIN:nextjs-agent-rules -->
