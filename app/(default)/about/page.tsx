@@ -32,9 +32,9 @@ export default function AboutPage(): ReactElement {
 
     return (
         <>
-            <header className="@container pt-10 pb-14 lg:pt-14 lg:pb-20">
-                <h1 className="text-[17cqw] leading-[0.9] font-bold tracking-tighter sm:text-[13.9cqw]">
-                    Nils Hindermann
+            <header className="pt-10 pb-14 lg:pt-14 lg:pb-20">
+                <h1 className="text-[clamp(min(13vw,3.25rem),9vw,8.5rem)] leading-[0.92] font-bold tracking-tighter">
+                    Über mich
                 </h1>
                 <div className="mt-8 grid items-start gap-8 lg:mt-12 lg:grid-cols-12">
                     <p className="max-w-md text-xl leading-snug text-pretty sm:text-2xl lg:col-span-4">
