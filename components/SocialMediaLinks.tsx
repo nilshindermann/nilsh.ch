@@ -4,7 +4,6 @@ import {
     IconProps,
     InstagramIcon,
     LinkedInIcon,
-    TwitchIcon,
     YouTubeIcon,
 } from '@/components/icons/social-icons';
 import Link from '@/components/link';
@@ -18,19 +17,14 @@ interface SocialMediaLink {
 
 export const socialMediaLinks: SocialMediaLink[] = [
     {
-        href: 'https://www.youtube.com/@nilshindermann',
-        title: 'YouTube',
-        icon: YouTubeIcon,
-    },
-    {
         href: 'https://www.instagram.com/nilshindermann',
         title: 'Instagram',
         icon: InstagramIcon,
     },
     {
-        href: 'https://twitch.com/nilshindermann',
-        title: 'Twitch',
-        icon: TwitchIcon,
+        href: 'https://www.youtube.com/@nilshindermann',
+        title: 'YouTube',
+        icon: YouTubeIcon,
     },
     {
         href: 'https://www.linkedin.com/in/nilshindermann',
