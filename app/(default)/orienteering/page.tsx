@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import { ReactElement } from 'react';
 import Link from '@/components/link';
-import SeasonsMap from '@/components/orienteering/seasons-map';
+import SeasonsMap from '@/components/maps/seasons-map';
 import { Badge } from '@/components/ui/badge';
 import {
     Table,

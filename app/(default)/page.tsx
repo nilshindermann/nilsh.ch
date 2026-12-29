@@ -2,7 +2,7 @@ import { cn } from 'cn';
 import { ArrowRight } from 'lucide-react';
 import { ReactElement } from 'react';
 import DestinationList from '@/components/home/destination-list';
-import HeadlampMap from '@/components/home/headlamp-map';
+import HeadlampMap from '@/components/maps/headlamp-map';
 import Link from '@/components/link';
 import { buttonVariants } from '@/components/ui/button';
 

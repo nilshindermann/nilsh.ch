@@ -1,6 +1,6 @@
 import { Metadata } from 'next';
 import { ReactElement } from 'react';
-import GamesMap from '@/components/games/games-map';
+import GamesMap from '@/components/maps/games-map';
 import LinkList from '@/components/link-list';
 import { games } from '@/data/games';
 

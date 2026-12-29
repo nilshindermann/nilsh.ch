@@ -3,7 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { Metadata } from 'next';
 import Image from 'next/image';
 import { ReactElement } from 'react';
-import FindsMap from '@/components/geocaching/finds-map';
+import FindsMap from '@/components/maps/finds-map';
 import Link from '@/components/link';
 import { buttonVariants } from '@/components/ui/button';
 import { geocacheFinds } from '@/data/geocaching';

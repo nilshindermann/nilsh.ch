@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import { ReactElement } from 'react';
 import Link from '@/components/link';
 import ProjectSection from '@/components/projects/project-section';
-import ProjectsMap from '@/components/projects/projects-map';
+import ProjectsMap from '@/components/maps/projects-map';
 
 export const metadata: Metadata = {
     title: 'Projekte',

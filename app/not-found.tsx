@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import { ReactElement } from 'react';
 import ErrorPage from '@/components/error/error-page';
 import HomeLink from '@/components/error/home-link';
-import LostMap from '@/components/error/lost-map';
+import LostMap from '@/components/maps/lost-map';
 
 export const metadata: Metadata = {
     title: 'Seite nicht gefunden',

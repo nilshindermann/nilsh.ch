@@ -3,7 +3,7 @@
 import './globals.css';
 
 import { ReactElement } from 'react';
-import BrokenCompass from '@/components/error/broken-compass';
+import BrokenCompass from '@/components/maps/broken-compass';
 import ErrorPage from '@/components/error/error-page';
 import HomeLink from '@/components/error/home-link';
 import { Button } from '@/components/ui/button';

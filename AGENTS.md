@@ -30,6 +30,8 @@ pnpm cf-build                              # Cloudflare bundle
 - The design is based on orienteering maps: contour lines, control circles and green on a dark background. The website is always dark.
 - Design tokens are in `app/globals.css`. Use them instead of fixed colors.
 - Add components with `pnpm dlx shadcn@latest add <name>`, never `shadcn init`; it would overwrite the design tokens. Do not overwrite existing components when asked.
+- Keep SVG code out of other components. Static images are `.svg` files in `app/assets`. Drawings that need design tokens, data or animations are components: logos in `components/icons`, maps in `components/maps`.
+- Build maps from `ContourMap` or `MapFigure`, and use the shapes in `components/maps/symbols.tsx` and the tracks in `components/maps/tracks.ts`. Use lucide-react for all other icons.
 - Show times and remaining days only with `useNow` from `@/lib/use-now`, as most pages are prerendered.
 
 ## Conventions

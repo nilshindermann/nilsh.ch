@@ -2,7 +2,7 @@ import Countdown from '@/components/countdown/countdown';
 import EventDate from '@/components/countdown/event-date';
 import FullscreenCountdown from '@/components/countdown/fullscreen-countdown';
 import EventList from '@/components/countdown/event-list';
-import ProgressMap from '@/components/countdown/progress-map';
+import ProgressMap from '@/components/maps/progress-map';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ReactElement } from 'react';

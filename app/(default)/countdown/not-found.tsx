@@ -2,7 +2,7 @@ import { cn } from 'cn';
 import { Metadata } from 'next';
 import { ReactElement } from 'react';
 import ErrorContent from '@/components/error/error-content';
-import LostMap from '@/components/error/lost-map';
+import LostMap from '@/components/maps/lost-map';
 import Link from '@/components/link';
 import { buttonVariants } from '@/components/ui/button';
 

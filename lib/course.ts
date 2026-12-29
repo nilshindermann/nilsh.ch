@@ -3,7 +3,11 @@ export interface Point {
     y: number;
 }
 
-/** Radius of a control circle, in the coordinate system of contours.svg */
+/** Size of contours.svg, all maps use its coordinate system */
+export const MAP_WIDTH = 800;
+export const MAP_HEIGHT = 480;
+
+/** Radius of a control circle */
 export const CONTROL_RADIUS = 20;
 
 /** Line between two points that stops at the edge of both symbols */

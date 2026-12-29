@@ -1,6 +1,5 @@
-import Image from 'next/image';
 import { ReactElement } from 'react';
-import contours from '@/app/assets/contours.svg';
+import MapFigure from '@/components/maps/map-figure';
 import { geocacheFinds } from '@/data/geocaching';
 import { Point } from '@/lib/course';
 
@@ -40,24 +39,13 @@ const dots = Array.from(
 /** Map with a dot for every 50 finds, the positions are made up */
 export default function FindsMap(): ReactElement {
     return (
-        <figure>
-            <div
-                aria-hidden
-                className="bg-card relative aspect-5/3 w-full overflow-hidden border"
-            >
-                <Image src={contours} alt="" fill unoptimized loading="eager" />
-                <svg
-                    viewBox="0 0 800 480"
-                    className="fill-primary stroke-card absolute inset-0 stroke-2"
-                >
-                    {dots.map(({ x, y }, index) => (
-                        <circle key={index} cx={x} cy={y} r={6} />
-                    ))}
-                </svg>
-            </div>
-            <figcaption className="text-muted-foreground mt-3">
-                Jeder Punkt steht für {FINDS_PER_DOT} Funde.
-            </figcaption>
-        </figure>
+        <MapFigure
+            caption={`Jeder Punkt steht für ${FINDS_PER_DOT} Funde.`}
+            className="fill-primary stroke-card stroke-2"
+        >
+            {dots.map(({ x, y }, index) => (
+                <circle key={index} cx={x} cy={y} r={6} />
+            ))}
+        </MapFigure>
     );
 }

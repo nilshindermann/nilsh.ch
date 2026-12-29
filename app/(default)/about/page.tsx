@@ -5,7 +5,7 @@ import { Metadata } from 'next';
 import { ReactElement } from 'react';
 import Age from '@/components/about/age';
 import BirthdayCountdown from '@/components/about/birthday-countdown';
-import CourseMap from '@/components/about/course-map';
+import CourseMap from '@/components/maps/course-map';
 import CourseSection from '@/components/about/course-section';
 import Link from '@/components/link';
 import { socialMediaLinks } from '@/components/SocialMediaLinks';
@@ -177,7 +177,7 @@ export default function AboutPage(): ReactElement {
                     .
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
-                    {socialMediaLinks.map(({ href, title, svg }) => (
+                    {socialMediaLinks.map(({ href, title, icon: Icon }) => (
                         <Link
                             key={href}
                             href={href}
@@ -186,13 +186,7 @@ export default function AboutPage(): ReactElement {
                                 'h-11 gap-2.5 px-5 text-base',
                             )}
                         >
-                            <svg
-                                viewBox={svg.viewBox}
-                                className="fill-current"
-                                aria-hidden
-                            >
-                                <path d={svg.path} />
-                            </svg>
+                            <Icon />
                             {title}
                         </Link>
                     ))}

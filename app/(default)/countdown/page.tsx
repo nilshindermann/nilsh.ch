@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import { ReactElement } from 'react';
 import EventList from '@/components/countdown/event-list';
-import YearMap from '@/components/countdown/year-map';
+import YearMap from '@/components/maps/year-map';
 
 export const metadata: Metadata = {
     title: 'Countdown',

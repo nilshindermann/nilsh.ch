@@ -3,7 +3,7 @@
 import { ReactElement } from 'react';
 import ErrorPage from '@/components/error/error-page';
 import HomeLink from '@/components/error/home-link';
-import TornMap from '@/components/error/torn-map';
+import TornMap from '@/components/maps/torn-map';
 import { Button } from '@/components/ui/button';
 
 interface Props {
