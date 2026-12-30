@@ -1,4 +1,5 @@
-import ObfuscateText from '@/components/ObfuscateText';
+import ContactEmail from '@/components/contact/contact-email';
+import PostalAddress from '@/components/contact/postal-address';
 import { Metadata } from 'next';
 import React, { ReactElement } from 'react';
 import Link from '@/components/link';
@@ -39,17 +40,14 @@ export default function PrivacyPage(): ReactElement {
                 <p>
                     Bei Fragen oder Anliegen zum Schutz Ihrer Daten durch uns
                     erreichen Sie uns jederzeit per E-Mail unter{' '}
-                    <ObfuscateText>hello@nilsh.ch</ObfuscateText>.
-                    Verantwortlich für die Datenbearbeitungen, die über diese
-                    Website erfolgen, ist:
+                    <ContactEmail />. Verantwortlich für die Datenbearbeitungen,
+                    die über diese Website erfolgen, ist:
                 </p>
                 <br />
                 <p>
                     Nils Hindermann
                     <br />
-                    <ObfuscateText>Sunnentalstrasse 8b</ObfuscateText>
-                    <br />
-                    <ObfuscateText>8633 Wolfhausen</ObfuscateText>
+                    <PostalAddress />
                     <br />
                     Schweiz
                     <br />
@@ -58,7 +56,7 @@ export default function PrivacyPage(): ReactElement {
                     <br />
                     Nils Hindermann
                     <br />
-                    <ObfuscateText>hello@nilsh.ch</ObfuscateText>
+                    <ContactEmail />
                     <br />
                 </p>
                 <br />
@@ -261,7 +259,7 @@ export default function PrivacyPage(): ReactElement {
                     Sie können jederzeit eine Auskunft über die von uns über Sie
                     gespeicherten Daten verlangen. Wir bitten Sie, Ihr
                     Auskunftsgesuch zusammen mit einem Identitätsnachweis an
-                    hello@nilsh.ch zu senden.
+                    <ContactEmail /> zu senden.
                     <br />
                     <br />
                     Sie haben ausserdem das Recht, Ihre Daten in einem gängigen
