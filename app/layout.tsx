@@ -1,10 +1,8 @@
 import './globals.css';
 
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
 import React from 'react';
-
-const inter = Inter({ subsets: ['latin'] });
+import { archivo } from '@/lib/fonts';
 
 export const metadata: Metadata = {
     title: {
@@ -22,7 +20,7 @@ export default function RootLayout({
 }): React.ReactNode {
     return (
         <html lang="de-ch" data-scroll-behavior="smooth">
-            <body className={inter.className}>{children}</body>
+            <body className={archivo.className}>{children}</body>
         </html>
     );
 }

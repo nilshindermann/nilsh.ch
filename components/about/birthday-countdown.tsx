@@ -42,7 +42,7 @@ export default function BirthdayCountdown(): ReactElement {
             role="timer"
             className="flex flex-wrap items-baseline gap-x-10 gap-y-6 tabular-nums"
         >
-            <p className="flex items-baseline gap-3">
+            <p className="flex flex-wrap items-baseline gap-x-3">
                 <span className="text-primary text-8xl leading-none font-bold tracking-tighter sm:text-9xl">
                     {timestamp === null ? '–' : days}
                 </span>
@@ -50,7 +50,7 @@ export default function BirthdayCountdown(): ReactElement {
                     {days === 1 ? 'Tag' : 'Tage'}
                 </span>
             </p>
-            <div className="flex gap-6">
+            <div className="flex flex-wrap gap-x-6 gap-y-2">
                 {time.map(({ label, value }) => (
                     <p key={label} className="flex items-baseline gap-1.5">
                         <span className="text-4xl font-medium tracking-tight sm:text-5xl">

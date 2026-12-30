@@ -1,20 +1,23 @@
 'use client';
 
-import { usePathname } from 'next/navigation';
+import { MenuIcon } from 'lucide-react';
 import Image from 'next/image';
-import React from 'react';
-import Link from '@/components/link';
-
+import { usePathname } from 'next/navigation';
+import { ReactElement, useState } from 'react';
 import logo from '@/app/assets/nilshindermann_logo.svg';
-
-interface NavbarProps {
-    children: React.ReactNode;
-}
+import Link from '@/components/link';
+import { Button } from '@/components/ui/button';
+import {
+    Sheet,
+    SheetContent,
+    SheetHeader,
+    SheetTitle,
+    SheetTrigger,
+} from '@/components/ui/sheet';
 
 interface NavLink {
+    href: string;
     displayName: string;
-    href?: string;
-    children?: NavLink[];
 }
 
 const links: NavLink[] = [
@@ -40,113 +43,89 @@ const links: NavLink[] = [
     },
 ];
 
-export default function Navbar(props: NavbarProps): React.ReactElement {
-    const pathname: string = usePathname();
-
-    const [drawerOpen, setDrawerOpen] = React.useState(false);
-
-    const [prevPathname, setPrevPathname] = React.useState(pathname);
-    if (pathname !== prevPathname) {
-        // Close drawer when route changes
-        setPrevPathname(pathname);
-        setDrawerOpen(false);
-    }
-
-    const renderNavLink = (link: NavLink): React.ReactElement => {
-        return (
-            <li key={link.href}>
-                {(link.children && (
-                    <details>
-                        <summary>{link.displayName}</summary>
-                        <ul className="z-50 rounded-t-none p-2">
-                            {link.href && (
-                                <li>
-                                    <Link
-                                        href={link.href}
-                                        className={`text-neutral-content no-underline ${pathname == link.href ? 'menu-active' : ''}`}
-                                    >
-                                        Übersicht
-                                    </Link>
-                                </li>
-                            )}
-                            {link.children.map((subLink) =>
-                                renderNavLink(subLink),
-                            )}
-                        </ul>
-                    </details>
-                )) || (
-                    <Link
-                        href={link.href ?? '/'}
-                        className={`text-neutral-content no-underline ${pathname == link.href ? 'menu-active' : ''}`}
-                    >
-                        {link.displayName}
-                    </Link>
-                )}
-            </li>
-        );
-    };
+export default function Navbar(): ReactElement {
+    const pathname = usePathname();
 
     return (
-        <div className="drawer flex flex-1 flex-col">
-            <input
-                id="nav-drawer"
-                type="checkbox"
-                className="drawer-toggle"
-                checked={drawerOpen}
-                onChange={(e) => setDrawerOpen(e.target.checked)}
-            />
-            <div className="drawer-content flex h-dvh flex-col">
-                <nav className="navbar bg-base-300 shadow-sm">
-                    <div className="mx-auto flex w-full items-center lg:container">
-                        <div className="flex-none lg:hidden">
-                            <label
-                                htmlFor="nav-drawer"
-                                aria-label="open sidebar"
-                                className="btn btn-square btn-ghost"
-                            >
-                                <svg
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    fill="none"
-                                    viewBox="0 0 24 24"
-                                    className="inline-block h-6 w-6 stroke-current"
+        <header className="border-b">
+            <div className="mx-auto flex h-16 w-full items-center justify-between gap-6 px-6 lg:container lg:px-8">
+                <Link
+                    href="/"
+                    className="focus-visible:ring-ring/50 outline-none focus-visible:ring-3"
+                >
+                    <Image
+                        src={logo}
+                        alt="Nils Hindermann, zur Startseite"
+                        className="h-5 w-auto sm:h-6"
+                        loading="eager"
+                    />
+                </Link>
+                <nav
+                    aria-label="Hauptnavigation"
+                    className="hidden self-stretch lg:block"
+                >
+                    <ul className="flex h-full gap-8">
+                        {links.map(({ href, displayName }) => (
+                            <li key={href}>
+                                <Link
+                                    href={href}
+                                    aria-current={
+                                        pathname === href ? 'page' : undefined
+                                    }
+                                    className="text-muted-foreground hover:text-foreground focus-visible:text-foreground aria-[current=page]:border-primary aria-[current=page]:text-foreground focus-visible:border-ring -mb-px flex h-16 items-center border-b-2 border-transparent font-medium transition-colors outline-none"
                                 >
-                                    <path
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        strokeWidth="2"
-                                        d="M4 6h16M4 12h16M4 18h16"
-                                    ></path>
-                                </svg>
-                            </label>
-                        </div>
-                        <div className="mx-2 flex-1 px-2">
-                            <Link className="btn btn-ghost text-xl" href="/">
-                                <Image
-                                    src={logo}
-                                    alt="Nils Hindermann"
-                                    className="h-8 w-auto"
-                                />
-                            </Link>
-                        </div>
-                        <div className="hidden flex-none lg:block">
-                            <ul className="menu menu-horizontal">
-                                {links.map((link) => renderNavLink(link))}
-                            </ul>
-                        </div>
-                    </div>
+                                    {displayName}
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
                 </nav>
-                {props.children}
+                {/* The key closes the menu when the route changes */}
+                <MobileMenu key={pathname} pathname={pathname} />
             </div>
-            <div className="drawer-side">
-                <label
-                    htmlFor="nav-drawer"
-                    aria-label="close sidebar"
-                    className="drawer-overlay"
-                ></label>
-                <ul className="menu bg-base-200 min-h-full w-80 p-4">
-                    {links.map((link) => renderNavLink(link))}
-                </ul>
-            </div>
-        </div>
+        </header>
+    );
+}
+
+function MobileMenu({ pathname }: { pathname: string }): ReactElement {
+    const [open, setOpen] = useState(false);
+
+    return (
+        <Sheet open={open} onOpenChange={setOpen}>
+            <SheetTrigger
+                render={
+                    <Button
+                        variant="ghost"
+                        aria-label="Menü öffnen"
+                        className="-mr-2.5 size-11 lg:hidden"
+                    />
+                }
+            >
+                <MenuIcon className="size-6" />
+            </SheetTrigger>
+            <SheetContent>
+                <SheetHeader className="h-16 justify-center border-b px-6">
+                    <SheetTitle className="text-lg">Menü</SheetTitle>
+                </SheetHeader>
+                <nav aria-label="Hauptnavigation">
+                    <ul>
+                        {links.map(({ href, displayName }) => (
+                            <li key={href}>
+                                <Link
+                                    href={href}
+                                    onClick={() => setOpen(false)}
+                                    aria-current={
+                                        pathname === href ? 'page' : undefined
+                                    }
+                                    className="aria-[current=page]:text-primary hover:bg-muted focus-visible:bg-muted block px-6 py-3 text-2xl font-semibold tracking-tight transition-colors outline-none"
+                                >
+                                    {displayName}
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                </nav>
+            </SheetContent>
+        </Sheet>
     );
 }

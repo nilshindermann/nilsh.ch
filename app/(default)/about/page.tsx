@@ -5,7 +5,7 @@ import { Metadata } from 'next';
 import { ReactElement } from 'react';
 import Age from '@/components/about/age';
 import BirthdayCountdown from '@/components/about/birthday-countdown';
-import CourseMap from '@/components/about/course-map';
+import CourseMap from '@/components/maps/course-map';
 import CourseSection from '@/components/about/course-section';
 import Link from '@/components/link';
 import { socialMediaLinks } from '@/components/SocialMediaLinks';
@@ -32,9 +32,9 @@ export default function AboutPage(): ReactElement {
 
     return (
         <>
-            <header className="@container pt-10 pb-14 lg:pt-14 lg:pb-20">
-                <h1 className="text-[17cqw] leading-[0.9] font-bold tracking-tighter sm:text-[13.9cqw]">
-                    Nils Hindermann
+            <header className="pt-10 pb-14 lg:pt-14 lg:pb-20">
+                <h1 className="text-[clamp(min(13vw,3.25rem),9vw,8.5rem)] leading-[0.92] font-bold tracking-tighter">
+                    Über mich
                 </h1>
                 <div className="mt-8 grid items-start gap-8 lg:mt-12 lg:grid-cols-12">
                     <p className="max-w-md text-xl leading-snug text-pretty sm:text-2xl lg:col-span-4">
@@ -59,7 +59,7 @@ export default function AboutPage(): ReactElement {
                             key={hobby.name}
                             className="grid gap-x-8 gap-y-3 py-8 first:pt-0 last:pb-0 sm:grid-cols-2"
                         >
-                            <h3 className="text-2xl font-semibold tracking-tight">
+                            <h3 className="min-w-0 text-2xl font-semibold tracking-tight hyphens-auto">
                                 {hobby.name}
                             </h3>
                             <div>
@@ -108,7 +108,9 @@ export default function AboutPage(): ReactElement {
                             key={category}
                             className="grid gap-x-8 gap-y-3 py-6 first:pt-0 last:pb-0 sm:grid-cols-2"
                         >
-                            <dt className="text-lg font-medium">{category}</dt>
+                            <dt className="min-w-0 text-lg font-medium hyphens-auto">
+                                {category}
+                            </dt>
                             <dd className="flex flex-wrap gap-2">
                                 {skills.map((skill) => (
                                     <Badge
@@ -132,10 +134,10 @@ export default function AboutPage(): ReactElement {
                             key={project.name}
                             className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 py-5 first:pt-0"
                         >
-                            <h3 className="text-2xl font-semibold tracking-tight">
+                            <h3 className="min-w-0 text-2xl font-semibold tracking-tight hyphens-auto">
                                 {project.name}
                             </h3>
-                            <div className="flex gap-4">
+                            <div className="flex flex-wrap gap-x-4">
                                 {project.links?.map((link) => (
                                     <Link
                                         key={link.href}
@@ -175,7 +177,7 @@ export default function AboutPage(): ReactElement {
                     .
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
-                    {socialMediaLinks.map(({ href, title, svg }) => (
+                    {socialMediaLinks.map(({ href, title, icon: Icon }) => (
                         <Link
                             key={href}
                             href={href}
@@ -184,13 +186,7 @@ export default function AboutPage(): ReactElement {
                                 'h-11 gap-2.5 px-5 text-base',
                             )}
                         >
-                            <svg
-                                viewBox={svg.viewBox}
-                                className="fill-current"
-                                aria-hidden
-                            >
-                                <path d={svg.path} />
-                            </svg>
+                            <Icon />
                             {title}
                         </Link>
                     ))}

@@ -48,3 +48,30 @@ export const formatDate = (date: Dayjs): string => {
 
     return date.tz(dayjs.tz.guess()).format(template);
 };
+
+export interface Countdown {
+    /** Next start of the event */
+    target: Dayjs;
+    /** Whether the event is happening now */
+    isActive: boolean;
+    /** Part of the wait that is over, from 0 to 1 */
+    progress: number;
+}
+
+export const getCountdown = (
+    event: CountdownEvent,
+    timestamp: number,
+): Countdown => {
+    const target: Dayjs = getDayJsFromEvent(event);
+    const start: Dayjs = event.start
+        ? dayjs(event.start)
+        : target.subtract(1, 'year');
+    const isActive: boolean = target.diff(timestamp, 'second') <= 0;
+    const progress: number = (timestamp - +start) / (+target - +start);
+
+    return {
+        target,
+        isActive,
+        progress: isActive ? 1 : Math.max(progress, 0),
+    };
+};

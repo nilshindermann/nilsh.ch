@@ -2,7 +2,7 @@
 
 Source code of [www.nilsh.ch](https://www.nilsh.ch), the personal website of Nils Hindermann.
 
-Built with [Next.js](https://nextjs.org/) (App Router), [Tailwind CSS](https://tailwindcss.com/) and [daisyUI](https://daisyui.com/), and deployed to [Cloudflare Workers](https://workers.cloudflare.com/) via [OpenNext](https://opennext.js.org/cloudflare).
+Built with [Next.js](https://nextjs.org/) (App Router), [Tailwind CSS](https://tailwindcss.com/) and [shadcn/ui](https://ui.shadcn.com/), and deployed to [Cloudflare Workers](https://workers.cloudflare.com/) via [OpenNext](https://opennext.js.org/cloudflare).
 
 ## Getting started
 

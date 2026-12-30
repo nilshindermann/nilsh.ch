@@ -1,24 +1,23 @@
 import { Metadata } from 'next';
-import React, { ReactElement } from 'react';
-import Link from '@/components/link';
+import { ReactElement } from 'react';
+import ErrorPage from '@/components/error/error-page';
+import HomeLink from '@/components/error/home-link';
+import LostMap from '@/components/maps/lost-map';
 
 export const metadata: Metadata = {
-    title: '404',
-    description: 'The requested page could not be found.',
+    title: 'Seite nicht gefunden',
+    description: 'Die gewünschte Seite konnte nicht gefunden werden.',
 };
 
 export default function NotFoundPage(): ReactElement {
     return (
-        <div className="flex min-h-screen flex-col">
-            <div className="flex flex-1 flex-col items-center justify-center p-8 text-center">
-                <h1 className="mb-10 text-6xl font-bold">404</h1>
-                <p className="text-xl">
-                    The requested page or resource could not be found.
-                </p>
-                <p className="mt-10 text-xl">
-                    <Link href="/">Go back to the home page.</Link>
-                </p>
-            </div>
-        </div>
+        <ErrorPage
+            code="404"
+            title="Posten nicht gefunden"
+            description="Diese Seite ist auf keiner Karte eingezeichnet. Bevor du weiter im Kreis läufst, geh lieber zurück zum Start."
+            map={<LostMap />}
+        >
+            <HomeLink />
+        </ErrorPage>
     );
 }

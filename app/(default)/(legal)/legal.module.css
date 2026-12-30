@@ -1,0 +1,46 @@
+@reference 'tailwindcss';
+@reference '../../globals.css';
+
+.legal {
+    @apply text-muted-foreground pt-10 pb-14 text-lg wrap-break-word max-sm:hyphens-auto lg:pt-14 lg:pb-20;
+}
+
+/* The title uses the full width, the text stays at a readable line length */
+.legal > :not(h1) {
+    @apply max-w-3xl;
+}
+
+/* The email address on the contact page */
+.legal > p:last-child {
+    @apply text-foreground font-medium;
+}
+
+/* Small enough that `Datenschutzerklärung` fits on one line */
+.legal h1 {
+    @apply text-foreground mb-8 text-[clamp(1rem,7.5vw,7rem)] leading-[0.95] font-bold tracking-tighter lg:mb-12;
+}
+
+.legal h2 {
+    @apply text-foreground mt-6 mb-4 border-t pt-12 text-3xl font-bold tracking-tight text-balance hyphens-auto sm:text-4xl;
+}
+
+.legal h3 {
+    @apply text-foreground mb-2 text-2xl font-semibold tracking-tight text-balance hyphens-auto;
+}
+
+.legal h4 {
+    @apply text-foreground mb-1 text-xl font-semibold tracking-tight text-balance hyphens-auto;
+}
+
+.legal strong,
+.legal b {
+    @apply text-foreground font-semibold;
+}
+
+.legal a {
+    @apply decoration-primary text-foreground hover:text-primary font-medium underline decoration-2 underline-offset-4 transition-colors;
+}
+
+.legal ul {
+    @apply marker:text-primary list-outside list-disc space-y-1 pl-5;
+}

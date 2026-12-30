@@ -1,3 +1,5 @@
+import { geocacheFinds } from '@/data/geocaching';
+
 export interface Hobby {
     name: string;
     description: string;
@@ -15,8 +17,7 @@ export const hobbies: Array<Hobby> = [
     },
     {
         name: 'Geocaching',
-        description:
-            'Seit Mai 2018 suche ich Caches, hauptsächlich in der Schweiz. Über 9000 habe ich schon gefunden.',
+        description: `Seit Mai 2018 suche ich Caches, hauptsächlich in der Schweiz. Über ${geocacheFinds} habe ich schon gefunden.`,
         href: '/geocaching',
         linkLabel: 'Meine Statistiken',
     },
