@@ -39,6 +39,7 @@ pnpm cf-build                              # Cloudflare bundle
 - All visible text and metadata is in German with Swiss spelling: `ss`, never `ß`. Code and comments are in English.
 - Use `@/components/link` for all links, not `next/link` or `<a>`. It opens external links in a new tab.
 - Do not add a theme switcher or your own `dark:` variants.
+- Show the email and postal address only with `ContactEmail` and `PostalAddress` from `components/contact`. Never write them as plain text or pass them to client components.
 - Import date helpers from `@/lib/events`; it registers the dayjs plugins and the German locale.
 - Give functions explicit return types.
 

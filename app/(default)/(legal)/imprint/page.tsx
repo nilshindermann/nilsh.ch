@@ -1,4 +1,5 @@
-import ContactEmail from '@/components/ContactEmail';
+import ContactEmail from '@/components/contact/contact-email';
+import PostalAddress from '@/components/contact/postal-address';
 import { Metadata } from 'next';
 import React, { ReactElement } from 'react';
 import Link from '@/components/link';
@@ -17,13 +18,11 @@ export default function ImprintPage(): ReactElement {
                 <br />
                 Nils Hindermann
                 <br />
-                Sunnentalstrasse 8b
-                <br />
-                8633 Wolfhausen
+                <PostalAddress />
                 <br />
                 Schweiz
                 <br />
-                <strong>E-Mail</strong>: <ContactEmail email="hello@nilsh.ch" />
+                <strong>E-Mail</strong>: <ContactEmail />
                 <br />
                 <br />
                 <strong>Haftungsausschluss</strong>

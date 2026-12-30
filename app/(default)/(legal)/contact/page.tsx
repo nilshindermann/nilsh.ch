@@ -1,4 +1,4 @@
-import ContactEmail from '@/components/ContactEmail';
+import ContactEmail from '@/components/contact/contact-email';
 import { Metadata } from 'next';
 import React, { ReactElement } from 'react';
 
@@ -14,7 +14,7 @@ export default function ContactPage(): ReactElement {
             <h1>Kontakt</h1>
             <p>Kontaktiere mich über E-Mail.</p>
             <p className="mt-2 text-xl">
-                <ContactEmail email="hello@nilsh.ch" />
+                <ContactEmail />
             </p>
         </>
     );
